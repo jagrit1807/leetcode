@@ -5,16 +5,15 @@ public:
        unordered_map<string, int>mp;
        string ans;
        for(int i=0; i<arr.size(); i++){
-        if(mp.count(arr[i])) continue;
-        for(int j=i+1; j<arr.size(); j++){
-            if(arr[i]==arr[j]) mp[arr[i]]=1;
-        }
-        if(!mp.count(arr[i])){
+        mp[arr[i]]++;
+       }
+       for(int j=0; j<arr.size(); j++){
+        if(mp[arr[j]]==1){
             n++;
-            ans=arr[i];
+            ans=arr[j];
         }
-        if (n==k) return ans;
-       } 
+        if(n==k) return ans;
+       }
        return "";
     }
 };
